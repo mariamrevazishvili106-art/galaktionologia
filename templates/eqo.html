@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="echo-page-wrapper py-5 text-center">
+
+    <h1 class="echo-title">ᲔᲥᲝ</h1>
+    <p class="echo-archive-text">გალაკტიონ ტაბიძის არქივი</p>
+
+    <section class="archive-section mt-5">
+        <h3 class="section-subtitle">ᲮᲛᲔᲑᲘ</h3>
+
+        <div class="audio-item mb-4">
+            <p class="audio-label">I. მთაწმინდის მთვარე</p>
+            <audio controls class="custom-audio-player">
+                <source src="http://galaktion-tabidze.narod.ru/galaktionis_xma/mtacmindis.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="audio-item mb-4">
+            <p class="audio-label">II. აწმყო</p>
+            <audio controls class="custom-audio-player">
+                <source src="https://galaktion-tabidze.narod.ru/galaktionis_xma/acmkos.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="audio-item mb-4">
+            <p class="audio-label">III. თასი</p>
+            <audio controls class="custom-audio-player">
+                <source src="https://galaktion-tabidze.narod.ru/galaktionis_xma/TASI.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+
+    <hr class="echo-divider my-5">
+
+    <section class="archive-section mb-5">
+        <h3 class="section-subtitle">ᲡᲘᲛᲦᲔᲠᲔᲑᲘ</h3>
+
+        <div class="audio-item">
+            <p class="audio-label">1. ვერხვები</p>
+            <audio controls class="custom-audio-player">
+                <source src="https://galaktion-tabidze.narod.ru/simrerebi_galaqtionze/harmonia_verkhvebi.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

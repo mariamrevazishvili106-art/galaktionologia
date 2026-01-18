@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-wrap">
+    <div class="text-center">
+        {% if user %}
+            <p class="hello-text">
+                მოგესალმებით, {{ user.username }}
+            </p>
+        {% endif %}
+
+        <p class="poem-line">„რომ მეფე ვარ და მგოსანი</p>
+        <p class="poem-line">და სიმღერით ვკვდები“</p>
+    </div>
+</div>
+
+{% if submissions %}
+<div class="submissions-section py-5 bg-black">
+    <div class="container">
+        <div class="submission-display-box mx-auto">
+            {% for item in submissions %}
+                <div class="submission-item mb-5 pb-4 border-bottom border-dark">
+                    <p class="submission-text fs-4 fst-italic text-white lh-base text-wrap text-break">
+                        {{ item.text }}
+                    </p>
+                    <small class="author-tag text-secondary opacity-50">
+                        — დაირგო ავტორის მიერ
+                    </small>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

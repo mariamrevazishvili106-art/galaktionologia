@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-page-wrapper d-flex justify-content-center align-items-center">
+    <div class="profile-card">
+        <h1 class="profile-welcome-title">
+            მოგესალმებით, {{ user.username }}
+        </h1>
+
+        <p class="profile-quote">
+            „ჩვენ ორნი ვართ ქვეყანაზე: მე და ღამე...“
+        </p>
+
+        <hr class="profile-divider">
+
+        <a href="/logout" class="btn-logout-mystic">
+            ᲒᲐᲡᲕᲚᲐ ᲐᲛ ᲡᲐᲛᲧᲐᲠᲝᲓᲐᲜ
+        </a>
+    </div>
+</div>
+{% endblock %}

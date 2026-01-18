@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-white text-uppercase tracking-widest">{{ quiz.title }}</h1>
+        <p class="text-secondary mt-3">მიმდინარე ქულა: <span id="live-score" class="text-white fw-bold">0</span> / {{ quiz.questions|length }}</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            {% for q in quiz.questions %}
+                <div class="question-block p-4 mb-5 border border-secondary bg-black shadow-lg">
+                    <p class="fs-4 text-light mb-4 fw-light">{{ loop.index }}. {{ q.text }}</p>
+                    <div class="options-grid d-grid gap-3">
+                        {% for i in range(1, 5) %}
+                        <button class="btn btn-outline-light py-3 rounded-0 text-start ps-4 transition-all"
+                                onclick="checkAnswer(this, {{ i }}, {{ q.correct_option }})">
+                            {{ q['option' ~ i] }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div id="result-box" class="text-center p-5 border border-warning bg-black d-none mt-5">
+                <h2 class="text-white mb-3">ᲥᲕᲘᲖᲘ ᲓᲐᲡᲠᲣᲚᲓᲐ!</h2>
+                <p class="display-4 text-warning fw-bold mb-4">შენი შედეგი: <span id="final-score">0</span> / {{ quiz.questions|length }}</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button class="btn btn-light rounded-0 px-5 py-2" onclick="location.reload()">ᲗᲐᲕᲘᲓᲐᲜ ᲪᲓᲐ</button>
+                    <a href="{{ url_for('quizzes') }}" class="btn btn-outline-secondary rounded-0 px-5 py-2">ᲧᲕᲔᲚᲐ ᲥᲕᲘᲖᲘ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let score = 0;
+let answeredQuestions = 0;
+const totalQuestions = {{ quiz.questions|length }};
+
+function checkAnswer(button, chosen, correct) {
+    const parent = button.parentElement;
+    const buttons = parent.querySelectorAll('button');
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.replace('btn-outline-light', 'btn-outline-secondary');
+        btn.style.opacity = "0.5";
+    });
+
+    answeredQuestions++;
+
+    if (chosen === correct) {
+        score++;
+        button.classList.replace('btn-outline-secondary', 'btn-success');
+        button.style.opacity = "1";
+        button.innerHTML += ' <span class="float-end me-3">✓</span>';
+    } else {
+        button.classList.replace('btn-outline-secondary', 'btn-danger');
+        button.style.opacity = "1";
+        button.innerHTML += ' <span class="float-end me-3">✗</span>';
+
+        buttons[correct - 1].classList.replace('btn-outline-secondary', 'btn-outline-success');
+        buttons[correct - 1].style.opacity = "1";
+    }
+
+    document.getElementById('live-score').innerText = score;
+
+    if (answeredQuestions === totalQuestions) {
+        setTimeout(() => {
+            const resultBox = document.getElementById('result-box');
+            resultBox.classList.remove('d-none');
+            document.getElementById('final-score').innerText = score;
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }, 800);
+    }
+}
+</script>
+{% endblock %}

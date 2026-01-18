@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mystic-alert">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="mystic-initiation">
+    <div class="mystic-card mx-auto">
+
+        <div class="galaktion-oath">
+            „ვფიცავ, რომ ამიერიდან ჩემი სული ეკუთვნის უსასრულო ღამეს და ვარსკვლავთა დუმილს. <br>
+            ვდებ აღთქმას, რომ მუდამ ვიქნები იმ სილამაზის მცველი, რომელიც მხოლოდ მარტოობაში იბადება. <br>
+            ვფიცავ, რომ ჩემი თვალები მუდამ გახელილი იქნება ზეციური სიმართლისთვის და ჩემი გზა იქნება მუდამ შორს ყოველდღიურობის მტვრისგან.“
+        </div>
+
+        <div class="form-container">
+            <div class="error-container">
+                {% if form.errors %}
+                    {% set first_error = form.errors.values() | first | first %}
+                    <div class="error-text">აღთქმა დარღვეულია: {{ first_error }}</div>
+                {% endif %}
+            </div>
+
+            <form method="post" class="mystic-form">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+                    {{ form.username(class="form-control form-control-mystic", placeholder="თქვენი სახელი ამ უკვდავებაში") }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.password(class="form-control form-control-mystic", placeholder="პირველი საიდუმლო გასაღები") }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.confirm_password(class="form-control form-control-mystic", placeholder="გაიმეორეთ საიდუმლო გასაღები") }}
+                </div>
+
+                <div class="mt-5">
+                    <button type="submit" class="btn-mystic">ᲓᲐᲓᲔ ᲐᲦᲗᲥᲛᲐ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

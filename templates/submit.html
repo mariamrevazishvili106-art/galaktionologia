@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="submit-page-wrapper row justify-content-center py-5">
+    <div class="col-lg-10">
+        <div class="glass-card p-4">
+            <h2 class="submit-title mb-4">ᲐᲠᲢᲘᲡᲢᲣᲚᲘ ᲧᲕᲐᲕᲘᲚᲔᲑᲘ</h2>
+
+            <form method="post" class="mystic-form">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+                    <label class="form-label-poetic text-danger">
+                        „მე სისხლით ვწერდი, გულის სისხლით და არა მელნით“
+                    </label>
+
+                    {{ form.submit_text(
+                        class="form-control form-control-mystic-area",
+                        id="submitTextArea",
+                        placeholder="დარგე შენი სიტყვები აქ..."
+                    ) }}
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn-artistic">
+                        ᲓᲐᲠᲒᲔ ᲧᲕᲐᲕᲘᲚᲘ
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <p class="final-quote-text">
+            „ლექსთა სიკვდილი — არასოდეს!“
+        </p>
+    </div>
+</div>
+{% endblock %}
